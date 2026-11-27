@@ -167,3 +167,11 @@
   .kk-tools{display:grid;grid-template-columns:1fr 1fr}
   .kk-tools .tool-btn{grid-column:1/-1}
 }
+.kk-mc{display:grid;gap:6px}
+.kk-mc-hint{margin:0}
+.kk-mc-row{display:grid;grid-template-columns:1.3fr 1.6fr 2fr 34px;gap:6px;align-items:center}
+.kk-mc-row input,.kk-mc-row select{width:100%;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:13px;background:var(--paper)}
+.kk-mc-links{display:flex;flex-direction:column;gap:2px}
+.kk-mc-links a{color:var(--pn-primary);font-weight:600;text-decoration:underline;word-break:break-word}
+.kk-mc-none{color:var(--pn-accent);font-weight:700}
+@media (max-width:640px){.kk-mc-row{grid-template-columns:1fr 34px}.kk-mc-row .mc-ten,.kk-mc-row .mc-url{grid-column:1/2}}
