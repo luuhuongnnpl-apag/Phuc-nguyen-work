@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="./styles.css?v=20261103r">
-  <link rel="stylesheet" href="./work.css?v=20261103t">
+  <link rel="stylesheet" href="./work.css?v=20261127a">
 </head>
 <body>
   <div class="page">
@@ -94,6 +94,11 @@
           <p class="legend">Số tiết quy đổi khoảng 1 giờ = 1 tiết, làm tròn đến tiết gần nhất; mục nào đã nhập “Số tiết” thì lấy theo số đã nhập. Mục “chưa đủ giờ” là mục thiếu giờ kết thúc hoặc không có giờ, cần bổ sung để tính tiết.</p>
           <div id="statsDetail"></div>
         </div>
+
+        <div id="kkPanel" class="panel" hidden>
+          <div class="class-switch" id="kkTabs" role="tablist" aria-label="Phân hệ kê khai"></div>
+          <div id="kkBody"></div>
+        </div>
       </main>
     </div>
   </div>
@@ -102,6 +107,8 @@
   <dialog class="pn-dialog" id="eventDialog" aria-labelledby="eventDialogTitle">
     <form id="eventForm" method="dialog" novalidate>
       <h3 id="eventDialogTitle">THÊM CÔNG VIỆC</h3>
+      <label class="field"><span class="lbl">Thuộc đầu việc <span class="opt">(lớp học phần, đợt coi thi, đề tài…: để kiểm đếm và kê khai)</span></span><select name="taskId" id="taskSelect"></select>
+      </label>
       <label class="field"><span class="lbl">Tên công việc <b class="req">*</b></span><input type="text" name="title" required autocomplete="off" placeholder="Ví dụ: LUẬT DÂN SỰ">
       </label>
       <div class="field-row">
@@ -158,6 +165,21 @@
     </form>
   </dialog>
 
+  <!-- Biểu mẫu đầu việc (kekhai.js dựng các trường theo loại việc) -->
+  <dialog class="pn-dialog kk-dialog" id="taskDialog" aria-labelledby="taskDialogTitle">
+    <form id="taskForm" method="dialog" novalidate>
+      <h3 id="taskDialogTitle">ĐẦU VIỆC</h3>
+      <div id="taskFields"></div>
+      <p class="form-error" id="taskError" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="tool-btn danger" id="deleteTask" hidden>Xóa</button>
+        <span class="spacer"></span>
+        <button type="button" class="tool-btn" data-close>Hủy</button>
+        <button type="submit" class="tool-btn primary" id="saveTask">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -166,6 +188,7 @@
   <script src="./history-nav.js?v=20261103b"></script>
   <script src="./config.js?v=20261109a"></script>
   <script src="./rmia.js?v=20261102g"></script>
-  <script src="./app.js?v=20261109a"></script>
+  <script src="./kekhai.js?v=20261127a"></script>
+  <script src="./app.js?v=20261127a"></script>
 </body>
 </html>

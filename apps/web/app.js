@@ -10,7 +10,9 @@
     id, title, category, date (YYYY-MM-DD),
     mode: "time" (start, end) | "session" (session 1 sáng, 2 chiều, 3 tối)
           | "allday" (sáng + chiều) | "deadline" (hàng chốt hạn),
-    location, info (nhiều dòng), lessons (tùy chọn, ghi đè số tiết tự tính).
+    location, info (nhiều dòng), lessons (tùy chọn, ghi đè số tiết tự tính),
+    taskId (tùy chọn): buổi thuộc một "đầu việc" để kiểm đếm, kê khai (kekhai.js).
+  Đầu việc (task) lưu ở pnw/meta/tasks/{id}; hồ sơ kê khai ở trường profile của pnw/meta.
 */
 (function () {
   "use strict";
@@ -24,7 +26,7 @@
   var SESSION_NAMES = { 1: "Sáng", 2: "Chiều", 3: "Tối" };
   var SESSION_START = { 1: "08:00", 2: "14:00", 3: "18:00" };
 
-  var store = { version: 1, categories: [], events: [] };
+  var store = { version: 1, categories: [], events: [], tasks: [], profile: {} };
   var token = null;
   var state = { view: "overview", weekFrom: null, classIndex: 0 };
   var editingId = null;
@@ -129,6 +131,7 @@
     categories().forEach(function (c) { v.push({ id: c.id, tab: c.tab || c.name.toUpperCase() }); });
     v.push({ id: "rmia", tab: "LỊCH R'MIA" });
     v.push({ id: "stats", tab: "THỐNG KÊ" });
+    v.push({ id: "kekhai", tab: "KÊ KHAI" });
     return v;
   }
   function viewTitle(id) {
@@ -534,13 +537,15 @@
   function render() {
     renderNav();
     var v = state.view;
-    $("#weekPanel").hidden = v === "rmia" || v === "stats";
+    $("#weekPanel").hidden = v === "rmia" || v === "stats" || v === "kekhai";
     $("#ttPanel").hidden = v !== "rmia";
     $("#statsPanel").hidden = v !== "stats";
+    $("#kkPanel").hidden = v !== "kekhai";
     $("#sectionTitle").textContent = viewTitle(v);
     document.body.classList.toggle("is-editor", !!token);
     if (v === "rmia") { renderTimetable(); return; }
     if (v === "stats") { renderStats(); return; }
+    if (v === "kekhai") { if (window.PNW_KK) window.PNW_KK.render(); return; }
     if (!state.weekFrom) state.weekFrom = mondayOf(todayISO());
     $("#weekCaption").textContent = viewTitle(v) + " — tuần " + fmt(state.weekFrom) + " đến " + fmt(addDays(state.weekFrom, 6));
     renderWeek();
@@ -587,7 +592,7 @@
   // Cập nhật làm mờ ngày đã qua theo đồng hồ thiết bị
   window.setInterval(function () {
     if (document.hidden || anyDialogOpen()) return;
-    if (state.view !== "rmia" && state.view !== "stats") render();
+    if (state.view !== "rmia" && state.view !== "stats" && state.view !== "kekhai") render();
   }, 60000);
 
   /* ---------- Thông báo ---------- */
@@ -607,7 +612,8 @@
 
   /* ---------- Firebase (Firestore + Auth) ---------- */
   var FB = CFG.firebase || {};
-  var ST = CFG.store || { metaPath: "pnw/meta", eventsPath: "pnw/meta/events" };
+  var ST = CFG.store || {};
+  var META_PATH = META_PATH || "pnw/meta", EVENTS_PATH = EVENTS_PATH || "pnw/meta/events", TASKS_PATH = ST.tasksPath || "pnw/meta/tasks";
   var db = null, auth = null;
   try {
     firebase.initializeApp(FB);
@@ -628,11 +634,12 @@
   // Đọc toàn bộ dữ liệu từ Firestore: null nếu chưa có dữ liệu (chưa chuyển)
   function readRemote() {
     if (!db) return Promise.reject(new Error("Chưa tải được thư viện Firebase"));
-    return Promise.all([db.doc(ST.metaPath).get(), db.collection(ST.eventsPath).get()]).then(function (r) {
+    return Promise.all([db.doc(META_PATH).get(), db.collection(EVENTS_PATH).get(), db.collection(TASKS_PATH).get()]).then(function (r) {
       if (!r[0].exists) return null;
       var meta = r[0].data();
       var events = r[1].docs.map(function (d) { return d.data(); });
-      return normalize({ version: meta.version || 1, updated: meta.updated || "", categories: meta.categories || [], events: events });
+      var tasks = r[2].docs.map(function (d) { return d.data(); });
+      return normalize({ version: meta.version || 1, updated: meta.updated || "", categories: meta.categories || [], profile: meta.profile || {}, events: events, tasks: tasks });
     });
   }
 
@@ -643,16 +650,20 @@
     var data = JSON.parse(JSON.stringify(store));
     mutate(data);
     data.updated = new Date().toISOString();
-    var batch = db.batch();
-    var oldMap = {};
-    before.events.forEach(function (e) { oldMap[e.id] = JSON.stringify(e); });
-    var newIds = {};
-    data.events.forEach(function (e) {
-      newIds[e.id] = true;
-      if (oldMap[e.id] !== JSON.stringify(e)) batch.set(db.collection(ST.eventsPath).doc(e.id), clean(e));
-    });
-    before.events.forEach(function (e) { if (!newIds[e.id]) batch.delete(db.collection(ST.eventsPath).doc(e.id)); });
-    batch.set(db.doc(ST.metaPath), { version: data.version || 1, updated: data.updated, categories: data.categories });
+    var batch = db.batch(), ops = 0;
+    function diff(oldList, newList, path) {
+      var oldMap = {}, newIds = {};
+      (oldList || []).forEach(function (e) { oldMap[e.id] = JSON.stringify(e); });
+      (newList || []).forEach(function (e) {
+        newIds[e.id] = true;
+        if (oldMap[e.id] !== JSON.stringify(e)) { batch.set(db.collection(path).doc(e.id), clean(e)); ops++; }
+      });
+      (oldList || []).forEach(function (e) { if (!newIds[e.id]) { batch.delete(db.collection(path).doc(e.id)); ops++; } });
+    }
+    diff(before.events, data.events, EVENTS_PATH);
+    diff(before.tasks, data.tasks, TASKS_PATH);
+    if (ops > 480) return Promise.reject(new Error("Thay đổi quá nhiều mục trong một lần lưu (" + ops + "). Hãy chia nhỏ thao tác."));
+    batch.set(db.doc(META_PATH), { version: data.version || 1, updated: data.updated, categories: data.categories, profile: data.profile || {} });
     return batch.commit().then(function () { store = data; return data; })
       .catch(function (x) { throw new Error(fbError(x, "Không lưu được dữ liệu")); });
   }
@@ -660,8 +671,8 @@
   // Chuyển dữ liệu cũ (events.json trên GitHub) lên Firestore — chạy một lần khi admin đăng nhập lần đầu
   function migrateFrom(legacy) {
     var batch = db.batch();
-    legacy.events.forEach(function (e) { batch.set(db.collection(ST.eventsPath).doc(e.id), clean(e)); });
-    batch.set(db.doc(ST.metaPath), { version: legacy.version || 1, updated: new Date().toISOString(), categories: legacy.categories, migratedFrom: "github events.json" });
+    legacy.events.forEach(function (e) { batch.set(db.collection(EVENTS_PATH).doc(e.id), clean(e)); });
+    batch.set(db.doc(META_PATH), { version: legacy.version || 1, updated: new Date().toISOString(), categories: legacy.categories, migratedFrom: "github events.json" });
     return batch.commit();
   }
 
@@ -669,6 +680,8 @@
     d = d && typeof d === "object" ? d : {};
     if (!Array.isArray(d.categories)) d.categories = [];
     if (!Array.isArray(d.events)) d.events = [];
+    if (!Array.isArray(d.tasks)) d.tasks = [];
+    if (!d.profile || typeof d.profile !== "object") d.profile = {};
     return d;
   }
 
@@ -676,7 +689,7 @@
   var form = $("#eventForm");
   var dlg = $("#eventDialog");
 
-  function anyDialogOpen() { return $("#eventDialog").open || $("#tokenDialog").open; }
+  function anyDialogOpen() { return !!document.querySelector("dialog[open]"); }
 
   function fillCategorySelect(selected) {
     var sel = $("#categorySelect");
@@ -721,11 +734,45 @@
     form.elements.location.value = src.location || "";
     form.elements.info.value = src.info || "";
     form.elements.lessons.value = hasLessonOverride(src) ? src.lessons : "";
+    fillTaskSelect(src.taskId || "");
     $("#deleteEvent").hidden = !ev;
     $("#duplicateEvent").hidden = !ev;
     syncMode();
     dlg.showModal();
     setTimeout(function () { (ev ? form.elements.title : (src.category ? form.elements.title : $("#categorySelect"))).focus(); }, 30);
+  }
+
+  /* Chọn đầu việc cho buổi: danh sách thả gồm các đầu việc đang mở (chưa kết thúc) */
+  function fillTaskSelect(selected) {
+    var sel = $("#taskSelect");
+    if (!sel) return;
+    var KK = window.PNW_KK;
+    sel.innerHTML = "";
+    var none = el("option", "", "— Không gắn đầu việc —"); none.value = ""; sel.appendChild(none);
+    var list = KK ? KK.openTasks(selected) : [];
+    var groups = {};
+    list.forEach(function (t) { var g = KK.groupName(t); (groups[g] = groups[g] || []).push(t); });
+    Object.keys(groups).forEach(function (g) {
+      var og = document.createElement("optgroup"); og.label = g;
+      groups[g].forEach(function (t) { var o = el("option", "", KK.taskLabel(t)); o.value = t.id; og.appendChild(o); });
+      sel.appendChild(og);
+    });
+    if (KK) { var add = el("option", "", "+ Tạo đầu việc mới…"); add.value = "__new"; sel.appendChild(add); }
+    sel.value = selected && list.some(function (t) { return t.id === selected; }) ? selected : "";
+  }
+
+  // Chọn một đầu việc: tự điền tên, phân loại, mã lớp, phòng, số tiết mỗi buổi nếu còn trống
+  function applyTask(id) {
+    var KK = window.PNW_KK;
+    if (!KK || !id) return;
+    var p = KK.sessionPreset(id);
+    if (!p) return;
+    var f = form.elements;
+    if (!f.title.value.trim() && p.title) f.title.value = p.title;
+    if (p.category && catById(p.category) && !$("#categorySelect").value) $("#categorySelect").value = p.category;
+    if (!f.info.value.trim() && p.info) f.info.value = p.info;
+    if (!f.location.value.trim() && p.location) f.location.value = p.location;
+    if (f.lessons.value === "" && p.lessons) f.lessons.value = p.lessons;
   }
 
   function readForm() {
@@ -742,6 +789,7 @@
     if (ev.mode === "time") { ev.start = f.start.value; ev.end = f.end.value; }
     if (ev.mode === "session") ev.session = Number(f.session.value) || 1;
     if (f.lessons.value !== "") ev.lessons = Number(f.lessons.value);
+    if (f.taskId.value && f.taskId.value !== "__new") ev.taskId = f.taskId.value;
     return ev;
   }
 
@@ -825,6 +873,15 @@
     form.elements.date.focus();
   });
 
+  $("#taskSelect").addEventListener("change", function () {
+    var v = this.value;
+    if (v === "__new") {
+      this.value = "";
+      if (window.PNW_KK) window.PNW_KK.openTaskForm(null, { fromEvent: true }, function (t) { fillTaskSelect(t.id); applyTask(t.id); });
+      return;
+    }
+    applyTask(v);
+  });
   $("#categorySelect").addEventListener("change", function () {
     var isNew = this.value === "__new";
     $("#newCategoryWrap").hidden = !isNew;
@@ -895,6 +952,21 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   });
 
+  /* ---------- Giao diện cho phân hệ Kê khai (kekhai.js) ---------- */
+  window.PNW_APP = {
+    data: function () { return store; },
+    commit: commit,
+    isEditor: function () { return !!token; },
+    lessonsOf: lessonsOf,
+    durationMin: durationMin,
+    openEvent: function (ev) { openForm(ev); },
+    render: render,
+    toast: toast,
+    loadScript: loadScript,
+    fmt: fmt,
+    el: el
+  };
+
   /* ---------- Tải dữ liệu ---------- */
   var legacy = null;
   function loadLegacy() {
@@ -914,7 +986,7 @@
     });
   }
   function ensureMigrated() {
-    return db.doc(ST.metaPath).get().then(function (snap) {
+    return db.doc(META_PATH).get().then(function (snap) {
       if (snap.exists) return false;
       return (legacy ? Promise.resolve(legacy) : loadLegacy()).then(function (l) {
         return migrateFrom(l).then(function () { return true; });

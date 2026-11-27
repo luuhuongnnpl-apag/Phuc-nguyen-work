@@ -124,3 +124,46 @@
 .week-table td.fixed-date-cell .cat-colored .overview-detail{color:#fff}
 .week-table td.fixed-date-cell:not(.cat-colored) .cat-colored{background:var(--cat)}
 .stats-table tbody th .cat-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--cat)}
+
+/* ---------- Phân hệ KÊ KHAI ---------- */
+#kkTabs{margin-bottom:14px}
+.kk-tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:10px}
+.kk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0 12px}
+.kk-card{border:1px solid var(--line);border-left:4px solid var(--pn-primary);border-radius:8px;padding:10px 12px;background:var(--paper)}
+.kk-card.warn{border-left-color:var(--pn-accent)}
+.kk-card-label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.02em}
+.kk-card-value{font-size:22px;font-weight:800;color:var(--ink);margin:2px 0;font-variant-numeric:tabular-nums}
+.kk-card.warn .kk-card-value{color:var(--pn-accent)}
+.kk-card-sub{font-size:12px;color:var(--muted);line-height:1.4}
+.legend.kk-warn{color:var(--pn-accent)}
+.kk-pre{white-space:pre-wrap;font:inherit;font-size:13px;background:var(--paper);border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin:6px 0}
+.stats-table tr.kk-pre-line td{white-space:pre-line}
+.kk-dialog{width:min(760px,96vw)}
+.kk-dialog #taskFields{display:grid;gap:10px}
+.kk-checks{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.kk-check{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:400;cursor:pointer}
+.kk-check input{width:16px;height:16px;accent-color:var(--pn-primary)}
+.kk-kpi{display:block}
+.kk-kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.kk-preview{margin:0;padding:8px 10px;border-radius:8px;background:var(--pn-primary-soft);font-size:13px;font-weight:700;color:var(--ink)}
+.kk-row3{grid-template-columns:1fr 1fr 1fr}
+.kk-hoso{display:grid;gap:10px;max-width:820px}
+.kk-gt{display:grid;gap:6px}
+.kk-gt-row{display:grid;grid-template-columns:2.2fr 1fr 1fr .8fr .8fr 34px;gap:6px;align-items:center}
+.kk-gt-head{font-size:12px;font-weight:700;color:var(--muted)}
+.kk-gt-row input{width:100%;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:13px}
+@media (max-width:640px){
+  .kk-kpi-grid,.kk-row3{grid-template-columns:1fr}
+  .kk-gt-row{grid-template-columns:1fr 1fr}
+  .kk-gt-head{display:none}
+}
+.kk-tools > *{min-width:0}
+.kk-cards{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.kk-kpi .field,.kk-gt .field{display:grid;font-weight:700;font-size:13px;gap:4px}
+.kk-kpi .field select,.kk-kpi .field input{width:100%}
+#kkBody{min-width:0;max-width:100%}
+@media (max-width:640px){
+  .kk-tools .field-inline input,.kk-tools .field-inline select{min-width:0;width:100%}
+  .kk-tools{display:grid;grid-template-columns:1fr 1fr}
+  .kk-tools .tool-btn{grid-column:1/-1}
+}
