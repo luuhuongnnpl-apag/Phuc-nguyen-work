@@ -1,0 +1,591 @@
+{
+ "note": "Dữ liệu có sẵn: các tệp phân công sếp gửi ngày 01/12/2026 (bản mới nhất của mỗi đợt) và đề tay Phân hiệu TP HCM. Rà rồi bấm “Nhập các mục đã chọn”; đóng bảng này thì lần đăng nhập sau sẽ hỏi lại.",
+ "groups": [
+  {
+   "meta": {
+    "vb": "Công văn số 379-CV/KTBĐCLĐT ngày 23/10/2026",
+    "hk": "VII",
+    "khoa": "K23",
+    "coSo": "Hà Nội",
+    "ban": "v4",
+    "ngay": "2026-10-31",
+    "file": "2026.10.31_Danh_sach_ra_de_va_lich_coi_thi_To_Ly_luan_HK_VII_K23_v4.xlsx",
+    "dot": "K23 · HK VII · Hà Nội",
+    "dotKey": "k23-hk-vii-ha-noi"
+   },
+   "items": [
+    {
+     "viec": "rade",
+     "key": "rade|ky nang tu van phap luat trong linh vuc dan su",
+     "han": "2026-11-20",
+     "hanUocTinh": true,
+     "cung": "",
+     "lop": "",
+     "hp": "Kỹ năng tư vấn pháp luật trong lĩnh vực dân sự",
+     "hinhThuc": "Bài tập lớn",
+     "ten": "Ra đề Kỹ năng tư vấn pháp luật trong lĩnh vực dân sự"
+    },
+    {
+     "viec": "cham",
+     "key": "cham|ky nang tu van phap luat trong linh vuc dan su|",
+     "tu": "2026-12-04",
+     "han": "2026-12-08",
+     "lop": "",
+     "cung": "Nguyễn Đức Thiện",
+     "hp": "Kỹ năng tư vấn pháp luật trong lĩnh vực dân sự",
+     "hinhThuc": "Bài tập lớn",
+     "ten": "Chấm thi Kỹ năng tư vấn pháp luật trong lĩnh vực dân sự"
+    }
+   ],
+   "exams": [
+    {
+     "mon": "Kỹ năng tư vấn pháp luật dân sự",
+     "lop": "",
+     "date": "2026-11-30"
+    }
+   ],
+   "sheets": [
+    "Học phần ra đề",
+    "Lịch coi thi"
+   ],
+   "nguonTep": "2026.10.31_Danh_sach_ra_de_va_lich_coi_thi_To_Ly_luan_HK_VII_K23_v4.xlsx"
+  },
+  {
+   "meta": {
+    "vb": "Công văn số 418-CV/KTĐBCL ngày 16/11/2026",
+    "hk": "V",
+    "khoa": "K24",
+    "coSo": "Hà Nội",
+    "ban": "v2 điều chỉnh",
+    "ngay": "2026-11-18",
+    "file": "2026.11.18__Phan_cong_coi_thi_ngay_18.11_dieu_chinh_v2.xlsx",
+    "dot": "K24 · HK V · Hà Nội",
+    "dotKey": "k24-hk-v-ha-noi"
+   },
+   "items": [
+    {
+     "viec": "rade",
+     "key": "rade|luat dat dai",
+     "han": "2026-12-03",
+     "hanUocTinh": false,
+     "cung": "",
+     "lop": "",
+     "hp": "Luật Đất đai",
+     "hinhThuc": "Viết",
+     "ten": "Ra đề Luật Đất đai"
+    },
+    {
+     "viec": "coithi",
+     "key": "coithi|2026-12-10|13:30",
+     "date": "2026-12-10",
+     "start": "13:30",
+     "end": "",
+     "ten": "Coi thi",
+     "hp": "Định chủ đề, định từ khóa tài liệu",
+     "lop": "",
+     "cung": "",
+     "phong": "1 phòng",
+     "hinhThuc": ""
+    },
+    {
+     "viec": "coithi",
+     "key": "coithi|2026-12-15|08:00",
+     "date": "2026-12-15",
+     "start": "08:00",
+     "end": "",
+     "ten": "Coi thi",
+     "hp": "Phân tích công việc",
+     "lop": "",
+     "cung": "",
+     "phong": "1 phòng",
+     "hinhThuc": ""
+    },
+    {
+     "viec": "coithi",
+     "key": "coithi|2026-12-15|13:30",
+     "date": "2026-12-15",
+     "start": "13:30",
+     "end": "",
+     "ten": "Coi thi",
+     "hp": "Pháp luật về thanh tra, khiếu nại, tố cáo (trắc nghiệm trên máy vi tính)",
+     "lop": "",
+     "cung": "",
+     "phong": "5 phòng máy",
+     "hinhThuc": ""
+    },
+    {
+     "viec": "coithi",
+     "key": "coithi|2026-12-15|15:00",
+     "date": "2026-12-15",
+     "start": "15:00",
+     "end": "",
+     "ten": "Coi thi",
+     "hp": "Pháp luật về thanh tra, khiếu nại, tố cáo (trắc nghiệm trên máy vi tính)",
+     "lop": "",
+     "cung": "",
+     "phong": "5 phòng máy",
+     "hinhThuc": ""
+    },
+    {
+     "viec": "phuckhao",
+     "key": "phuckhao|luat to tung dan su",
+     "tu": "2026-12-18",
+     "han": "",
+     "lop": "",
+     "cung": "Vũ Văn Tính",
+     "hp": "Luật Tố tụng dân sự",
+     "hinhThuc": "Viết",
+     "ten": "Chấm phúc khảo Luật Tố tụng dân sự"
+    },
+    {
+     "viec": "cham",
+     "key": "cham|luat dat dai|",
+     "tu": "2026-12-15",
+     "han": "2026-12-22",
+     "lop": "",
+     "cung": "Lê Ngọc Hưng",
+     "hp": "Luật Đất đai",
+     "hinhThuc": "Viết",
+     "ten": "Chấm thi Luật Đất đai"
+    },
+    {
+     "viec": "coithi",
+     "key": "coithi|2026-12-25|09:00",
+     "date": "2026-12-25",
+     "start": "09:00",
+     "end": "",
+     "ten": "Coi thi",
+     "hp": "Quản trị kinh doanh; Luật Lao động; Nghe- Nói nâng cao Advanced Listening-Speaking",
+     "lop": "",
+     "cung": "Phạm Phương Mai, Ngô Văn Linh",
+     "phong": "27 phòng",
+     "hinhThuc": ""
+    },
+    {
+     "viec": "coithi",
+     "key": "coithi|2026-12-31|09:00",
+     "date": "2026-12-31",
+     "start": "09:00",
+     "end": "",
+     "ten": "Coi thi",
+     "hp": "Tư tưởng Hồ Chí Minh (trắc nghiệm trên máy vi tính)",
+     "lop": "",
+     "cung": "",
+     "phong": "8 phòng máy",
+     "hinhThuc": ""
+    },
+    {
+     "viec": "coithi",
+     "key": "coithi|2026-12-31|10:30",
+     "date": "2026-12-31",
+     "start": "10:30",
+     "end": "",
+     "ten": "Coi thi",
+     "hp": "Tư tưởng Hồ Chí Minh (trắc nghiệm trên máy vi tính)",
+     "lop": "",
+     "cung": "",
+     "phong": "8 phòng máy",
+     "hinhThuc": ""
+    }
+   ],
+   "exams": [
+    {
+     "mon": "Luật Đất đai",
+     "lop": "",
+     "date": "2026-12-10"
+    },
+    {
+     "mon": "Luật Đất đai",
+     "lop": "",
+     "date": "2026-12-10"
+    }
+   ],
+   "sheets": [
+    "Học phần ra đề",
+    "Lịch coi thi"
+   ],
+   "nguonTep": "2026.11.18__Phan_cong_coi_thi_ngay_18.11_dieu_chinh_v2.xlsx"
+  },
+  {
+   "meta": {
+    "vb": "Kế hoạch số 2656-KH/HVHCQTC ngày 23/11/2026",
+    "hk": "III",
+    "khoa": "K25",
+    "coSo": "Hà Nội",
+    "ban": "v7",
+    "ngay": "2026-11-30",
+    "file": "2026.11.30_Phan_cong_ra_de_coi_thi_K25_HK_III_tai_Ha_Noi_v7.xlsx",
+    "dot": "K25 · HK III · Hà Nội",
+    "dotKey": "k25-hk-iii-ha-noi"
+   },
+   "items": [
+    {
+     "viec": "rade",
+     "key": "rade|luat dan su",
+     "han": "2026-11-30",
+     "hanUocTinh": false,
+     "cung": "",
+     "lop": "",
+     "hp": "Luật Dân sự",
+     "hinhThuc": "Vấn đáp",
+     "ten": "Ra đề Luật Dân sự"
+    },
+    {
+     "viec": "coithi",
+     "key": "coithi|2026-12-09|08:00",
+     "date": "2026-12-09",
+     "start": "08:00",
+     "end": "",
+     "ten": "Coi thi (vấn đáp)",
+     "hp": "Các loại hình nghệ thuật; Kỹ năng giao tiếp; Luật Dân sự; Tổ chức quản lý văn bản, con dấu và thiết bị lưu khóa bí mật; Quản trị văn phòng đại cương; Quản trị nhân lực đại cương",
+     "lop": "",
+     "cung": "Đoàn Thị Vượng",
+     "phong": "6 phòng vấn đáp",
+     "hinhThuc": ""
+    },
+    {
+     "viec": "coithi",
+     "key": "coithi|2026-12-09|13:00",
+     "date": "2026-12-09",
+     "start": "13:00",
+     "end": "",
+     "ten": "Coi thi",
+     "hp": "Đảng lãnh đạo hệ thống chính trị trong kỷ nguyên mới; Dư luận xã hội",
+     "lop": "",
+     "cung": "Ngô Văn Linh",
+     "phong": "20 phòng",
+     "hinhThuc": ""
+    },
+    {
+     "viec": "coithi",
+     "key": "coithi|2026-12-09|15:30",
+     "date": "2026-12-09",
+     "start": "15:30",
+     "end": "",
+     "ten": "Coi thi",
+     "hp": "Nhập môn văn thư, lưu trữ; Hình thái học tiếng Anh (English Morphology); Chính phủ số",
+     "lop": "",
+     "cung": "Ngô Văn Linh",
+     "phong": "21 phòng",
+     "hinhThuc": ""
+    },
+    {
+     "viec": "hoithi",
+     "key": "hoithi|luat dan su|2505ttra|2026-12-25",
+     "date": "2026-12-25",
+     "start": "08:00",
+     "lop": "2505TTRA",
+     "cung": "Hoàng Diệu Linh",
+     "phong": "",
+     "hp": "Luật Dân sự",
+     "hinhThuc": "Vấn đáp",
+     "ten": "Hỏi thi vấn đáp Luật Dân sự – 2505TTRA"
+    },
+    {
+     "viec": "coithi",
+     "key": "coithi|2026-12-28|09:00",
+     "date": "2026-12-28",
+     "start": "09:00",
+     "end": "",
+     "ten": "Coi thi",
+     "hp": "Luật Hình sự",
+     "lop": "",
+     "cung": "",
+     "phong": "6 phòng máy",
+     "hinhThuc": ""
+    },
+    {
+     "viec": "coithi",
+     "key": "coithi|2026-12-28|10:30",
+     "date": "2026-12-28",
+     "start": "10:30",
+     "end": "",
+     "ten": "Coi thi",
+     "hp": "Luật Hình sự",
+     "lop": "",
+     "cung": "",
+     "phong": "6 phòng máy",
+     "hinhThuc": ""
+    },
+    {
+     "viec": "coithi",
+     "key": "coithi|2026-12-28|13:00",
+     "date": "2026-12-28",
+     "start": "13:00",
+     "end": "",
+     "ten": "Coi thi",
+     "hp": "Quản lý học",
+     "lop": "",
+     "cung": "",
+     "phong": "8 phòng máy",
+     "hinhThuc": ""
+    },
+    {
+     "viec": "coithi",
+     "key": "coithi|2026-12-28|14:30",
+     "date": "2026-12-28",
+     "start": "14:30",
+     "end": "",
+     "ten": "Coi thi",
+     "hp": "Quản lý học",
+     "lop": "",
+     "cung": "",
+     "phong": "8 phòng máy",
+     "hinhThuc": ""
+    },
+    {
+     "viec": "coithi",
+     "key": "coithi|2026-12-28|16:00",
+     "date": "2026-12-28",
+     "start": "16:00",
+     "end": "",
+     "ten": "Coi thi",
+     "hp": "Quản lý học",
+     "lop": "",
+     "cung": "",
+     "phong": "8 phòng máy",
+     "hinhThuc": ""
+    }
+   ],
+   "exams": [
+    {
+     "mon": "Luật Dân sự",
+     "lop": "2505LHOA",
+     "date": "2026-12-07"
+    },
+    {
+     "mon": "Luật Dân sự",
+     "lop": "2505LHOB",
+     "date": "2026-12-09"
+    },
+    {
+     "mon": "Luật Dân sự",
+     "lop": "2505LHOC",
+     "date": "2026-12-11"
+    },
+    {
+     "mon": "Luật Dân sự",
+     "lop": "2505LHOD",
+     "date": "2026-12-21"
+    },
+    {
+     "mon": "Luật Dân sự",
+     "lop": "2505TTRA",
+     "date": "2026-12-25"
+    },
+    {
+     "mon": "Luật Dân sự",
+     "lop": "",
+     "date": "2026-12-09"
+    },
+    {
+     "mon": "Luật Dân sự",
+     "lop": "",
+     "date": "2026-12-25"
+    }
+   ],
+   "sheets": [
+    "Học phần ra đề",
+    "Lịch coi thi"
+   ],
+   "nguonTep": "2026.11.30_Phan_cong_ra_de_coi_thi_K25_HK_III_tai_Ha_Noi_v7.xlsx"
+  },
+  {
+   "meta": {
+    "vb": "",
+    "hk": "VII",
+    "khoa": "K23",
+    "coSo": "Phân hiệu Đà Nẵng",
+    "ban": "",
+    "ngay": "",
+    "file": "Copy_of_Lich_thi_HK1_2026-2027_to_nen_To_Ly_luan.xlsx",
+    "dot": "K23 · HK VII · Phân hiệu Đà Nẵng",
+    "dotKey": "k23-hk-vii-phan-hieu-da-nang"
+   },
+   "items": [
+    {
+     "viec": "cham",
+     "key": "cham|ky nang dam phan soan thao va thuc hien hop dong|2305lhod",
+     "tu": "2026-12-11",
+     "han": "",
+     "lop": "2305LHOD",
+     "cung": "Vũ Văn Tính",
+     "hp": "Kỹ năng đàm phán, soạn thảo và thực hiện hợp đồng",
+     "hinhThuc": "Bài tập lớn",
+     "ten": "Chấm thi Kỹ năng đàm phán, soạn thảo và thực hiện hợp đồng – 2305LHOD"
+    }
+   ],
+   "exams": [],
+   "sheets": [
+    "HKI 26-27 khoa 2023"
+   ],
+   "nguonTep": "Copy_of_Lich_thi_HK1_2026-2027_to_nen_To_Ly_luan.xlsx — trang HKI 26-27 khoa 2023"
+  },
+  {
+   "meta": {
+    "vb": "",
+    "hk": "V",
+    "khoa": "K24",
+    "coSo": "Phân hiệu Đà Nẵng",
+    "ban": "",
+    "ngay": "",
+    "file": "Copy_of_Lich_thi_HK1_2026-2027_to_nen_To_Ly_luan.xlsx",
+    "dot": "K24 · HK V · Phân hiệu Đà Nẵng",
+    "dotKey": "k24-hk-v-phan-hieu-da-nang"
+   },
+   "items": [
+    {
+     "viec": "rade",
+     "key": "rade|luat dat dai",
+     "han": "2026-12-06",
+     "hanUocTinh": true,
+     "cung": "",
+     "lop": "",
+     "hp": "Luật đất đai",
+     "hinhThuc": "Tự luận",
+     "ten": "Ra đề Luật đất đai"
+    },
+    {
+     "viec": "cham",
+     "key": "cham|cong chung chung thuc|2405ttrd 2405ttre",
+     "tu": "2026-12-09",
+     "han": "",
+     "lop": "2405TTRD 2405TTRE",
+     "cung": "Nguyễn Thị Hồng Luyến",
+     "hp": "Công chứng, chứng thực",
+     "hinhThuc": "Tự luận",
+     "ten": "Chấm thi Công chứng, chứng thực – 2405TTRD 2405TTRE"
+    },
+    {
+     "viec": "cham",
+     "key": "cham|luat dat dai|2405lhog 2405ttrd 2405ttre",
+     "tu": "2026-12-16",
+     "han": "",
+     "lop": "2405LHOG 2405TTRD 2405TTRE",
+     "cung": "Lê Ngọc Hưng",
+     "hp": "Luật đất đai",
+     "hinhThuc": "Tự luận",
+     "ten": "Chấm thi Luật đất đai – 2405LHOG 2405TTRD 2405TTRE"
+    }
+   ],
+   "exams": [
+    {
+     "mon": "Công chứng, chứng thực",
+     "lop": "2405TTRD 2405TTRE",
+     "date": "2026-12-09"
+    },
+    {
+     "mon": "Luật Đất đai",
+     "lop": "2405LHOG 2405TTRD 2405TTRE",
+     "date": "2026-12-16"
+    }
+   ],
+   "sheets": [
+    "HKI 26-27 khoa 2024"
+   ],
+   "nguonTep": "Copy_of_Lich_thi_HK1_2026-2027_to_nen_To_Ly_luan.xlsx — trang HKI 26-27 khoa 2024"
+  },
+  {
+   "meta": {
+    "vb": "",
+    "hk": "III",
+    "khoa": "K25",
+    "coSo": "Phân hiệu Đà Nẵng",
+    "ban": "",
+    "ngay": "",
+    "file": "Copy_of_Lich_thi_HK1_2026-2027_to_nen_To_Ly_luan.xlsx",
+    "dot": "K25 · HK III · Phân hiệu Đà Nẵng",
+    "dotKey": "k25-hk-iii-phan-hieu-da-nang"
+   },
+   "items": [
+    {
+     "viec": "rade",
+     "key": "rade|luat dan su",
+     "han": "2026-12-13",
+     "hanUocTinh": true,
+     "cung": "",
+     "lop": "",
+     "hp": "Luật dân sự",
+     "hinhThuc": "Vấn đáp",
+     "ten": "Ra đề Luật dân sự"
+    },
+    {
+     "viec": "hoithi",
+     "key": "hoithi|luat dan su|2505lhoh|2026-12-23",
+     "date": "2026-12-23",
+     "start": "",
+     "lop": "2505LHOH",
+     "cung": "Nguyễn Đức Thiện",
+     "phong": "H2.101 H2.102 H2.103",
+     "hp": "Luật dân sự",
+     "hinhThuc": "Vấn đáp",
+     "ten": "Hỏi thi vấn đáp Luật dân sự – 2505LHOH"
+    },
+    {
+     "viec": "hoithi",
+     "key": "hoithi|luat dan su|2505ttrd|2026-12-24",
+     "date": "2026-12-24",
+     "start": "",
+     "lop": "2505TTRD",
+     "cung": "Hoàng Diệu Linh",
+     "phong": "H2.101 H2.102 H2.103",
+     "hp": "Luật dân sự",
+     "hinhThuc": "Vấn đáp",
+     "ten": "Hỏi thi vấn đáp Luật dân sự – 2505TTRD"
+    }
+   ],
+   "exams": [
+    {
+     "mon": "Luật Dân sự",
+     "lop": "2505LHOH",
+     "date": "2026-12-23"
+    },
+    {
+     "mon": "Luật Dân sự",
+     "lop": "2505TTRD",
+     "date": "2026-12-24"
+    },
+    {
+     "mon": "Luật Dân sự",
+     "lop": "2505TTRE",
+     "date": "2026-12-25"
+    }
+   ],
+   "sheets": [
+    "HKI 26-27 khoa 2025"
+   ],
+   "nguonTep": "Copy_of_Lich_thi_HK1_2026-2027_to_nen_To_Ly_luan.xlsx — trang HKI 26-27 khoa 2025"
+  },
+  {
+   "meta": {
+    "vb": "Danh sách học phần HK1 khóa 2023 NH 2026–2027 xin đề tay các khoa (Hà Nội)",
+    "hk": "",
+    "khoa": "K23",
+    "coSo": "Phân hiệu TP HCM",
+    "ban": "",
+    "ngay": "",
+    "file": "XIN ĐỀ TAY - PHHCM khóa 2023 NH 26-27.doc",
+    "dot": "K23 · Phân hiệu TP HCM",
+    "dotKey": "k23-phan-hieu-tp-hcm"
+   },
+   "nguonTep": "XIN ĐỀ TAY - PHHCM khóa 2023 NH 26-27.doc",
+   "sheets": [],
+   "exams": [],
+   "items": [
+    {
+     "viec": "rade",
+     "key": "rade|ky nang tu van phap luat trong linh vuc dan su",
+     "hp": "Kỹ năng tư vấn pháp luật trong lĩnh vực dân sự",
+     "lop": "",
+     "hinhThuc": "Bài tập lớn",
+     "han": "2026-11-21",
+     "hanUocTinh": true,
+     "ngayHT": "2026-12-01",
+     "ghiChu": "Đề tay cho Phân hiệu TP HCM (thi 01/12/2026); sếp báo đã gửi",
+     "cung": "",
+     "ten": "Ra đề tay Kỹ năng tư vấn pháp luật trong lĩnh vực dân sự (Phân hiệu TP HCM)"
+    }
+   ]
+  }
+ ]
+}

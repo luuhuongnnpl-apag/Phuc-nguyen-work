@@ -190,7 +190,7 @@
       <h3 id="viecDialogTitle">THÊM VIỆC</h3>
       <div class="field-row">
         <label class="field"><span class="lbl">Loại việc</span><select name="viec">
-            <option value="rade">Ra đề</option><option value="cham">Chấm thi</option><option value="phuckhao">Chấm phúc khảo</option>
+            <option value="rade">Ra đề</option><option value="nhapdiem">Nhập điểm</option><option value="cham">Chấm thi</option><option value="phuckhao">Chấm phúc khảo</option>
             <option value="nhcht">Biên soạn NHCHT</option><option value="decuong">Đề cương chi tiết</option><option value="khac">Việc khác</option>
           </select></label>
         <label class="field"><span class="lbl">Hình thức thi <span class="opt">(nếu có)</span></span><input type="text" name="hinhThuc" autocomplete="off" placeholder="Viết, Vấn đáp, Bài tập lớn…"></label>
@@ -222,8 +222,9 @@
   <dialog class="pn-dialog imp-dialog" id="importDialog" aria-labelledby="importDialogTitle">
     <form method="dialog" novalidate>
       <h3 id="importDialogTitle">NHẬP TỆP PHÂN CÔNG</h3>
-      <p>Chọn một hoặc nhiều tệp Excel của Tổ trưởng (bản mới nhất của mỗi đợt). Ứng dụng chỉ lấy các dòng có tên <b id="impMe"></b> ở cột ra đề, chấm thi, hỏi thi, coi thi, phúc khảo. Nhập lại bản điều chỉnh của cùng đợt thì chỉ báo phần thay đổi. Tệp Word (xin đề tay) thêm bằng nút “+ Thêm việc”.</p>
-      <label class="field"><span class="lbl">Tệp Excel</span><input type="file" id="impFile" multiple accept=".xlsx,.xls,.xlsm,.csv"></label>
+      <p id="impSeedNote" class="vc-seed" hidden></p>
+      <p id="impIntro">Chọn một hoặc nhiều tệp Excel của Tổ trưởng (bản mới nhất của mỗi đợt). Ứng dụng chỉ lấy các dòng có tên <b id="impMe"></b> ở cột ra đề, chấm thi, hỏi thi, coi thi, phúc khảo. Nhập lại bản điều chỉnh của cùng đợt thì chỉ báo phần thay đổi. Tệp Word (xin đề tay) thêm bằng nút “+ Thêm việc”. Quy ước: tệp không ghi hạn nộp đề thì hạn = ngày thi − 10 ngày; tự thêm nhắc nhập điểm trước thi 7 ngày cho lớp mình dạy (Luật Đất đai, Pháp luật đại cương, Công chứng chứng thực, Kỹ năng tư vấn pháp luật dân sự, Luật Dân sự).</p>
+      <label class="field" id="impFileWrap"><span class="lbl">Tệp Excel</span><input type="file" id="impFile" multiple accept=".xlsx,.xls,.xlsm,.csv"></label>
       <div id="impList"></div>
       <p class="form-error" id="impError" role="alert"></p>
       <div class="dialog-actions">

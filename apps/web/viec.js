@@ -69,7 +69,27 @@
   }
   function hasName(s, me) { return !!me && fold(s).indexOf(fold(me)) >= 0; }
 
-  var ROLE_TEN = { rade: "Ra đề", cham: "Chấm thi", hoithi: "Hỏi thi vấn đáp", coithi: "Coi thi", phuckhao: "Chấm phúc khảo", nhcht: "Biên soạn NHCHT", decuong: "Đề cương chi tiết", khac: "Việc khác" };
+  /* Quy ước của sếp (01/12/2026):
+     - Tệp không ghi hạn nộp đề → hạn = ngày thi − 10 ngày.
+     - Nhắc nhập điểm (quá trình) các học phần mình dạy: hạn = ngày thi − 7 ngày, chỉ khi lớp mình dạy có trong kế hoạch thi. */
+  var QU = { radeTruocThi: 10, diemTruocThi: 7,
+    mon: ["Kỹ năng tư vấn pháp luật dân sự", "Công chứng, chứng thực", "Pháp luật đại cương", "Luật Đất đai", "Luật Dân sự"] };
+  P.QU = QU;
+  function shiftDate(s, n) { var p = s.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  P.shiftDate = shiftDate;
+  function monKey(s) { return " " + fold(s).replace(/ trong linh vuc /g, " ") + " "; }
+  // Các học phần mình dạy xuất hiện trong ô (ô lịch coi thi gộp nhiều học phần); khớp tên dài trước
+  function monIn(cell) {
+    var f = monKey(cell), out = [];
+    QU.mon.slice().sort(function (a, b) { return b.length - a.length; }).forEach(function (m) {
+      var k = monKey(m);
+      if (f.indexOf(k) >= 0) { out.push(m); f = f.split(k).join(" | "); }
+    });
+    return out;
+  }
+  P.monIn = monIn;
+
+  var ROLE_TEN = { nhapdiem: "Nhập điểm", rade: "Ra đề", cham: "Chấm thi", hoithi: "Hỏi thi vấn đáp", coithi: "Coi thi", phuckhao: "Chấm phúc khảo", nhcht: "Biên soạn NHCHT", decuong: "Đề cương chi tiết", khac: "Việc khác" };
   P.ROLE_TEN = ROLE_TEN;
 
   function classify(h) {
@@ -123,7 +143,7 @@
     var yHint = (String(fileName || "").match(/(20\d{2})/) || [])[1];
     yHint = yHint ? +yHint : null;
     sheets.forEach(function (sh) {
-      var rows = sh.rows || [], hi = -1, cols = {}, metaTexts = [sh.name.replace(/kh[oó]a\s*(\d{4})/i, "khóa $1")], items = [], seen = {};
+      var rows = sh.rows || [], hi = -1, cols = {}, exams = [], metaTexts = [sh.name.replace(/kh[oó]a\s*(\d{4})/i, "khóa $1")], items = [], seen = {};
       for (var i = 0; i < Math.min(rows.length, 15); i++) {
         var c = {}, n = 0;
         (rows[i] || []).forEach(function (v, j) { var k = classify(v); if (k && c[k] === undefined) { c[k] = j; n++; } });
@@ -156,6 +176,7 @@
         var lopIn = (str(dateCell).match(/\(lớp\s*([^)]+)\)/i) || [])[1];
         if (lopIn) lop = lopIn.trim();
         var vanDap = /vấn đáp/i.test(form + " " + str(v.time) + " " + str(v.hp));
+        if (dDates.length) monIn(str(v.hp)).forEach(function (m) { exams.push({ mon: m, lop: lop, date: dDates[0], sheet: sh.name }); });
         var push = function (it) {
           if (seen[it.key]) return;
           seen[it.key] = true;
@@ -166,7 +187,7 @@
 
         if (cols.rade !== undefined && hasName(v.rade, me)) {
           var dl = cellDates(v.deadline, yHint), han = dl[dl.length - 1] || "", uoc = false;
-          if (!han && dDates.length) { han = dDates[0]; uoc = true; }
+          if (!han && dDates.length) { han = shiftDate(dDates[0], -QU.radeTruocThi); uoc = true; }
           push({ viec: "rade", key: "rade|" + fold(hp), han: han, hanUocTinh: uoc, cung: others(v.rade), lop: "" });
         }
         if (cols.cham !== undefined && hasName(v.cham, me)) {
@@ -202,10 +223,11 @@
       if (first) ["vb", "hk", "khoa"].forEach(function (k) { if (!meta[k]) meta[k] = first.meta[k]; });
       meta.dot = P.dotLabel(meta); meta.dotKey = P.dotKeyOf(meta);
       var g = groups[meta.dotKey];
-      if (!g) { g = groups[meta.dotKey] = { meta: meta, items: [], sheets: [], skipped: skipped }; order.push(g); }
+      if (!g) { g = groups[meta.dotKey] = { meta: meta, items: [], exams: [], sheets: [], skipped: skipped }; order.push(g); }
       if (!first) first = g;
       g.sheets.push(sh.name);
       items.forEach(function (it) { if (!g.items.some(function (x) { return x.key === it.key; })) g.items.push(it); });
+      g.exams = g.exams.concat(exams);
     });
     order.forEach(function (g) {
       g.items.sort(function (a, b) { return (a.date || a.han || a.tu || "9").localeCompare(b.date || b.han || b.tu || "9") || (a.start || "").localeCompare(b.start || ""); });
@@ -246,6 +268,7 @@
   }
 
   var KK_MAP = {
+    nhapdiem: function () { return { nhom: "khac", loai: "khac", kpi: "" }; },
     rade: function (t) { var f = low(t.hinhThuc); return { nhom: "gangiang", loai: /vấn đáp/.test(f) ? "rade_vd" : /bài tập lớn|tiểu luận/.test(f) ? "rade_btl" : /trắc nghiệm/.test(f) ? "rade_tn" : "rade_tl", kpi: "tx" }; },
     cham: function (t) { var f = low(t.hinhThuc); return { nhom: "gangiang", loai: /vấn đáp|bài tập lớn|tiểu luận/.test(f) ? "cham_vd" : /trắc nghiệm/.test(f) ? "cham_tn" : "cham_tl", kpi: "tx" }; },
     hoithi: function () { return { nhom: "gangiang", loai: "cham_vd", kpi: "tx" }; },
@@ -366,7 +389,7 @@
     var d = el("div", "vc-date");
     if (e) { d.appendChild(el("b", "", dow(e.date) + " " + fmtS(e.date))); d.appendChild(el("span", "", hText(e.start) + (e.end ? "–" + hText(e.end) : ""))); }
     else if (t.tu && t.han) { d.appendChild(el("b", "", fmtS(t.han))); d.appendChild(el("span", "", "từ " + fmtS(t.tu))); }
-    else if (t.han) { d.appendChild(el("b", "", fmtS(t.han))); d.appendChild(el("span", "", t.hanUocTinh ? "hạn ước tính" : "hạn")); }
+    else if (t.han) { d.appendChild(el("b", "", fmtS(t.han))); d.appendChild(el("span", "", t.hanUocTinh ? "hạn quy ước" : "hạn")); }
     else { d.appendChild(el("b", "", "—")); if (t.tu) d.appendChild(el("span", "", "sau " + fmtS(t.tu))); }
     row.appendChild(d);
     var m = el("div", "vc-main");
@@ -463,11 +486,43 @@
       .catch(function (er) { $("#viecError").textContent = er.message || "Không xóa được."; });
   }
 
+  /* ---------- Nhắc nhập điểm: lớp mình dạy có trong kế hoạch thi ---------- */
+  function codesIn(s) { return str(s).toUpperCase().match(/\b\d{4}[A-Z]{2,}\b/g) || []; }
+  function nhapDiemItems(g) {
+    var classes = (D().tasks || []).filter(function (t) { return t.nhom === "giang" && !t.viec; })
+      .map(function (t) { return { mon: monKey(t.hp || t.ten || ""), codes: codesIn(t.lop) }; });
+    var withLop = {};
+    (g.exams || []).forEach(function (x) { if (x.lop) withLop[x.mon + "|" + x.date] = true; });
+    var seenK = {}, out = [];
+    (g.exams || []).forEach(function (x) {
+      if (!x.lop && withLop[x.mon + "|" + x.date]) return;
+      var key = "nhapdiem|" + fold(x.mon) + "|" + (x.lop ? fold(x.lop) : x.date);
+      if (seenK[key]) return; seenK[key] = true;
+      var why = "", on = true, codes = codesIn(x.lop);
+      if (!classes.length) why = "chưa đối chiếu được lớp: KÊ KHAI chưa có lớp học phần nào";
+      else if (codes.length) {
+        on = classes.some(function (c) { return c.codes.some(function (k) { return codes.indexOf(k) >= 0; }); });
+        if (!on) why = "không thấy lớp " + x.lop + " trong các lớp học phần ở KÊ KHAI";
+      } else {
+        on = classes.some(function (c) { return c.mon.indexOf(monKey(x.mon)) >= 0; });
+        why = on ? "khớp theo tên học phần (tệp không ghi mã lớp)" : "chưa có lớp " + x.mon + " ở KÊ KHAI";
+      }
+      out.push({ viec: "nhapdiem", key: key, hp: x.mon, lop: x.lop || "", hinhThuc: "", han: P.shiftDate(x.date, -QU.diemTruocThi), thi: x.date,
+        ten: "Nhập điểm " + x.mon + (x.lop ? " – " + x.lop : "") + " (thi " + fmtS(x.date) + ")", cung: "", _match: on, _matchWhy: why });
+    });
+    return out;
+  }
+  function prepare(g) {
+    g.items = g.items.filter(function (it) { return it.viec !== "nhapdiem"; }).concat(nhapDiemItems(g));
+    return g;
+  }
+
   /* ---------- Nhập tệp phân công ---------- */
-  var imp = { files: [] };
+  var imp = { files: [], seed: false };
   function openImport() {
     if (!editor()) return;
-    imp.files = [];
+    imp.files = []; imp.seed = false;
+    $("#impIntro").hidden = false; $("#impSeedNote").hidden = true; $("#impFileWrap").hidden = false;
     $("#impFile").value = "";
     $("#impList").innerHTML = "";
     $("#impError").textContent = "";
@@ -508,7 +563,7 @@
     res.items.forEach(function (it) {
       newKeys[it.key] = true;
       var o = oldByKey[it.key];
-      it._state = "moi"; it._why = ""; it._on = true;
+      it._state = "moi"; it._why = it._matchWhy || ""; it._on = it._match !== false;
       if (o) {
         var ch = [];
         if (!o.e) {
@@ -518,6 +573,7 @@
           if (it.viec === "hoithi") { var oe = eventsOf(o.t)[0]; if (oe && (oe.start || "") !== (it.start || "")) ch.push("giờ " + hText(oe.start) + " → " + hText(it.start)); }
         }
         it._state = ch.length ? "doi" : "giu"; it._why = ch.join("; "); it._old = o; it._on = !!ch.length;
+        if (it._state === "giu" && it.viec === "nhapdiem") it._why = "";
       } else if (it.viec === "coithi" && allEvByKey[evKey(it)]) {
         it._state = "co"; it._why = "đã có trên lịch: " + allEvByKey[evKey(it)].title; it._link = allEvByKey[evKey(it)]; it._on = true;
       }
@@ -530,7 +586,7 @@
   function itemWhen(it) {
     if (it.date) return dow(it.date) + " " + fmt(it.date) + (it.start ? " " + hText(it.start) + (it.end ? "–" + hText(it.end) : "") : "");
     if (it.tu && it.han) return fmt(it.tu) + " → " + fmt(it.han);
-    if (it.han) return "Hạn " + fmt(it.han) + (it.hanUocTinh ? " (ước tính theo ngày thi)" : "");
+    if (it.han) return "Hạn " + fmt(it.han) + (it.hanUocTinh ? " (quy ước: trước thi " + QU.radeTruocThi + " ngày)" : "");
     if (it.tu) return "Sau " + fmt(it.tu) + " (chờ thông báo)";
     return "Chưa có ngày";
   }
@@ -555,8 +611,9 @@
         lab.appendChild(inp); grid.appendChild(lab);
       });
       sec.appendChild(grid);
-      sec.appendChild(el("p", "vc-src", "Đợt: " + m.dot + " · đọc trang " + res.sheets.map(function (s) { return "“" + s + "”"; }).join(", ") +
-        (res.skipped.length ? " · bỏ qua " + res.skipped.map(function (s) { return "“" + s + "”"; }).join(", ") + " (không phải bảng phân công)" : "")));
+      var sk = res.skipped || [];
+      sec.appendChild(el("p", "vc-src", "Đợt: " + m.dot + (res.sheets && res.sheets.length ? " · đọc trang " + res.sheets.map(function (s) { return "“" + s + "”"; }).join(", ") : " · nhập tay theo tệp Word") +
+        (sk.length ? " · bỏ qua " + sk.map(function (s) { return "“" + s + "”"; }).join(", ") + " (không phải bảng phân công)" : "")));
       if (!res.items.length && !f.diff.removed.length) { sec.appendChild(el("p", "form-error", "Không thấy tên “" + myName() + "” trong tệp.")); list.appendChild(sec); return; }
       var tb = el("table", "stats-table imp-table"), body = el("tbody");
       res.items.forEach(function (it) {
@@ -598,7 +655,7 @@
       Promise.all(files.map(function (file) {
         return readFile(file).then(function (groups) {
           if (!groups.length) return [{ name: file.name, error: file.name + ": không thấy bảng phân công (cần cột tên học phần/môn thi và cột phân công)." }];
-          return groups.map(function (res) { return { name: file.name + (groups.length > 1 ? " — trang " + res.sheets.join(", ") : ""), res: res, diff: diffOf(res) }; });
+          return groups.map(function (res) { prepare(res); return { name: file.name + (groups.length > 1 ? " — trang " + res.sheets.join(", ") : ""), res: res, diff: diffOf(res) }; });
         }, function (x) { return [{ name: file.name, error: x.message }]; });
       })).then(function (nested) {
         var out = [].concat.apply([], nested);
@@ -616,7 +673,9 @@
   function applyImport() {
     var n = { add: 0, upd: 0, rm: 0, dup: 0 };
     $("#impGo").disabled = true;
+    var seedRun = imp.seed;
     A().commit(function (data) {
+      if (seedRun) data.profile.viecSeed = SEED_VER;
       var byId = function (id) { return data.tasks.filter(function (t) { return t.id === id; })[0]; };
       // Buổi coi thi đã có (kể cả vừa thêm từ tệp khác trong cùng lần nhập): không tạo trùng
       var evHas = {};
@@ -648,6 +707,9 @@
           var t;
           if (it._state === "doi" || it._state === "giu") t = byId(it._old.t.id);
           if (!t) { t = Object.assign({ id: uid("v"), ngayGiao: m.ngay || todayISO() }, KK_MAP[it.viec](it)); data.tasks.push(t); n.add++; } else n.upd++;
+          if (it.ngayHT && !t.ngayHT) t.ngayHT = it.ngayHT;
+          if (it.ghiChu) t.ghiChu = it.ghiChu;
+          if (it.thi) t.thi = it.thi;
           t.viec = it.viec; t.key = it.key; t.ten = it.ten; t.hp = it.hp; t.lop = it.lop || ""; t.hinhThuc = it.hinhThuc || ""; t.cung = it.cung || ""; t.nguon = ng;
           t.tu = it.tu || ""; t.han = it.han || it.date || ""; if (it.hanUocTinh) t.hanUocTinh = true; else delete t.hanUocTinh;
           if (it.viec === "hoithi") {
@@ -673,6 +735,24 @@
     }).catch(function (x) { $("#impError").textContent = x.message || "Không lưu được."; $("#impGo").disabled = false; });
   }
 
+  /* ---------- Dữ liệu có sẵn (các tệp sếp gửi ngày 01/12/2026): tự mở bảng nhập ở lần đăng nhập đầu ---------- */
+  var SEED_VER = "20261201";
+  function maybeSeed() {
+    if (!editor() || (D().profile || {}).viecSeed === SEED_VER) return;
+    try { if (sessionStorage.getItem("pnw-viec-seed-skip") === SEED_VER) return; } catch (e) { }
+    if (document.querySelector("dialog[open]")) return;
+    fetch("./data/viec-seed.json?v=" + SEED_VER, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("seed"); return r.json(); }).then(function (seed) {
+      if (!editor() || (D().profile || {}).viecSeed === SEED_VER) return;
+      imp.seed = true;
+      imp.files = seed.groups.map(function (g) { prepare(g); return { name: g.nguonTep || g.meta.file, res: g, diff: diffOf(g) }; });
+      $("#impError").textContent = ""; $("#impMe").textContent = myName();
+      $("#impIntro").hidden = true; $("#impSeedNote").hidden = false; $("#impFileWrap").hidden = true;
+      $("#impSeedNote").textContent = seed.note || "";
+      $("#importDialog").showModal();
+      renderImport();
+    }).catch(function (x) { console.warn("viec seed", x); });
+  }
+
   /* ---------- Khởi tạo ---------- */
   function init() {
     var vf = $("#viecForm");
@@ -681,12 +761,16 @@
       $("#deleteViec").addEventListener("click", deleteForm);
       $("#impFile").addEventListener("change", onFiles);
       $("#impGo").addEventListener("click", applyImport);
+      $("#importDialog").addEventListener("close", function () {
+        if (imp.seed) { try { sessionStorage.setItem("pnw-viec-seed-skip", SEED_VER); } catch (e) { } imp.seed = false; }
+      });
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 
   root.PNW_VIEC = {
     render: render,
+    maybeSeed: maybeSeed,
     weekItems: weekItems,
     openTask: function (t) { openForm(t); },
     roleName: function (v) { return ROLE_TEN[v] || "Việc"; },

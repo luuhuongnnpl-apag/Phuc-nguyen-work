@@ -203,7 +203,7 @@
     extra.deadlines.forEach(function (x) {
       var t = x.t;
       list.push({ id: "vt-" + t.id, title: (x.done ? "✓ " : "") + t.ten, category: "grading", date: x.date, mode: "deadline",
-        info: [t.hanUocTinh ? "Hạn ước tính theo ngày thi" : "", t.cung ? "Cùng: " + t.cung : "", t.nguon ? t.nguon.dot : ""].filter(Boolean).join("\n"), _task: t, _done: x.done });
+        info: [t.hanUocTinh ? "Hạn theo quy ước (trước thi)" : "", t.cung ? "Cùng: " + t.cung : "", t.nguon ? t.nguon.dot : ""].filter(Boolean).join("\n"), _task: t, _done: x.done });
     });
     var layouts = [];
     for (var i = 0; i < 7; i++) {
@@ -1071,6 +1071,7 @@
         if (d) store = d;
         if (started) render();
         if (moved) toast("Đã chuyển toàn bộ lịch cũ sang kho dữ liệu mới.", "ok");
+        if (window.PNW_VIEC) window.PNW_VIEC.maybeSeed();
       });
     }).catch(function (x) { toast(fbError(x, "Không đọc được dữ liệu"), "error"); });
   });
