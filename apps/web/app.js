@@ -127,7 +127,7 @@
 
   /* ---------- Điều hướng phân hệ ---------- */
   function views() {
-    var v = [{ id: "overview", tab: "LỊCH TỔNG" }];
+    var v = [{ id: "overview", tab: "LỊCH TỔNG" }, { id: "viec", tab: "VIỆC" }];
     categories().forEach(function (c) { v.push({ id: c.id, tab: c.tab || c.name.toUpperCase() }); });
     v.push({ id: "rmia", tab: "LỊCH R'MIA" });
     v.push({ id: "stats", tab: "THỐNG KÊ" });
@@ -197,11 +197,20 @@
     body.innerHTML = "";
     var list = eventsOfView(state.view);
     var today = todayISO();
+    // Việc được giao (tab VIỆC): hạn chót vào hàng "Hạn", việc kéo dài nhiều ngày thành thanh ngang
+    var VW = window.PNW_VIEC;
+    var extra = VW && (overview || state.view === "grading") ? VW.weekItems(from) : { deadlines: [], ranges: [] };
+    extra.deadlines.forEach(function (x) {
+      var t = x.t;
+      list.push({ id: "vt-" + t.id, title: (x.done ? "✓ " : "") + t.ten, category: "grading", date: x.date, mode: "deadline",
+        info: [t.hanUocTinh ? "Hạn ước tính theo ngày thi" : "", t.cung ? "Cùng: " + t.cung : "", t.nguon ? t.nguon.dot : ""].filter(Boolean).join("\n"), _task: t, _done: x.done });
+    });
     var layouts = [];
     for (var i = 0; i < 7; i++) {
       var day = addDays(from, i);
       layouts.push(layoutDay(sortEvents(list.filter(function (e) { return e.date === day; }))));
     }
+    renderRanges(body, from, extra.ranges);
     var covered = {};
     for (var r = 1; r <= 4; r++) {
       var tr = el("tr", (overview ? "overview-row " : "") + "time-slot-row time-slot-row-" + r + (r === 4 ? " deadline-row" : ""));
@@ -235,6 +244,39 @@
     renderWeekList();
   }
 
+  // Hàng "Việc kéo dài": mỗi việc một thanh ngang qua các ngày; xếp nhiều làn nếu chồng nhau
+  function renderRanges(body, from, ranges) {
+    if (!ranges.length) return;
+    var VW = window.PNW_VIEC, lanes = [];
+    var idx = function (s) { return Math.round((parse(s) - parse(from)) / 864e5); };
+    ranges.slice().sort(function (a, b) { return a.a < b.a ? -1 : a.a > b.a ? 1 : 0; }).forEach(function (x) {
+      var lane = lanes.filter(function (l) { return l[l.length - 1].b < x.a; })[0];
+      if (lane) lane.push(x); else lanes.push([x]);
+    });
+    lanes.forEach(function (lane, li) {
+      var tr = el("tr", "range-row" + (li === 0 ? " range-first" : "")), d = 0;
+      var blank = function (i) { var td = el("td", "range-empty"); if (addDays(from, i) === todayISO()) td.classList.add("today-col"); return td; };
+      lane.forEach(function (x) {
+        var a = idx(x.a), b = idx(x.b), t = x.t;
+        while (d < a) tr.appendChild(blank(d++));
+        var td = el("td", "range-cell");
+        td.colSpan = b - a + 1;
+        td.dataset.label = "Việc kéo dài";
+        var bar = el("div", "range-bar" + (x.done ? " done" : "") + (x.cutL ? " cut-l" : "") + (x.cutR ? " cut-r" : ""));
+        if (VW && t.nguon) bar.style.setProperty("--dot", VW.dotColor(t.nguon.dotKey));
+        bar.appendChild(el("strong", "", (x.done ? "✓ " : "") + t.ten));
+        bar.appendChild(el("span", "", " · " + fmt(t.tu).slice(0, 5) + " → " + fmt(t.han).slice(0, 5) + (t.cung ? " · cùng " + t.cung : "")));
+        bar.title = (VW ? VW.roleName(t.viec) + " — " : "") + "Nguồn: " + (VW ? VW.nguonText(t.nguon) : "");
+        if (token && VW) { bar.classList.add("editable"); bar.addEventListener("click", function () { VW.openTask(t); }); }
+        td.appendChild(bar);
+        tr.appendChild(td);
+        d = b + 1;
+      });
+      while (d < 7) tr.appendChild(blank(d++));
+      body.appendChild(tr);
+    });
+  }
+
   function cardOf(ev, overview, deadline) {
     var card;
     if (overview) {
@@ -247,6 +289,15 @@
     }
     var color = catColor(ev.category);
     if (color) { card.classList.add("cat-colored"); card.style.setProperty("--cat", color); }
+    if (ev._task) {
+      card.classList.add("viec-card");
+      if (ev._done) card.classList.add("viec-done");
+      if (token && window.PNW_VIEC) {
+        card.classList.add("editable"); card.tabIndex = 0; card.setAttribute("role", "button");
+        card.addEventListener("click", function () { window.PNW_VIEC.openTask(ev._task); });
+      }
+      return card;
+    }
     if (token) {
       card.classList.add("editable");
       card.tabIndex = 0;
@@ -537,7 +588,8 @@
   function render() {
     renderNav();
     var v = state.view;
-    $("#weekPanel").hidden = v === "rmia" || v === "stats" || v === "kekhai";
+    $("#weekPanel").hidden = v === "rmia" || v === "stats" || v === "kekhai" || v === "viec";
+    $("#viecPanel").hidden = v !== "viec";
     $("#ttPanel").hidden = v !== "rmia";
     $("#statsPanel").hidden = v !== "stats";
     $("#kkPanel").hidden = v !== "kekhai";
@@ -546,6 +598,7 @@
     if (v === "rmia") { renderTimetable(); return; }
     if (v === "stats") { renderStats(); return; }
     if (v === "kekhai") { if (window.PNW_KK) window.PNW_KK.render(); return; }
+    if (v === "viec") { if (window.PNW_VIEC) window.PNW_VIEC.render(); return; }
     if (!state.weekFrom) state.weekFrom = mondayOf(todayISO());
     $("#weekCaption").textContent = viewTitle(v) + " — tuần " + fmt(state.weekFrom) + " đến " + fmt(addDays(state.weekFrom, 6));
     renderWeek();

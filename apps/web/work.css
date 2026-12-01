@@ -175,3 +175,50 @@
 .kk-mc-links a{color:var(--pn-primary);font-weight:600;text-decoration:underline;word-break:break-word}
 .kk-mc-none{color:var(--pn-accent);font-weight:700}
 @media (max-width:640px){.kk-mc-row{grid-template-columns:1fr 34px}.kk-mc-row .mc-ten,.kk-mc-row .mc-url{grid-column:1/2}}
+
+/* ===== VIỆC được giao (viec.js) ===== */
+.week-table tr.range-row td{height:auto;padding:4px 3px;vertical-align:middle}
+.week-table tr.range-row td.range-cell{padding:4px 3px}
+.range-bar{--dot:var(--pn-primary);display:block;padding:5px 9px;border-radius:7px;background:color-mix(in srgb,var(--dot) 14%,var(--paper));border-left:4px solid var(--dot);
+  font-size:11.5px;line-height:1.35;color:var(--ink);text-align:left;overflow-wrap:anywhere}
+.range-bar strong{color:var(--dot)}
+.range-bar.cut-l{border-top-left-radius:0;border-bottom-left-radius:0;border-left-style:dashed}
+.range-bar.cut-r{border-top-right-radius:0;border-bottom-right-radius:0;box-shadow:inset -3px 0 0 color-mix(in srgb,var(--dot) 40%,transparent)}
+.range-bar.done,.viec-done{opacity:.55}
+.range-bar.editable{cursor:pointer}
+.range-bar.editable:hover{filter:brightness(.96)}
+.viec-card{border-left-color:var(--pn-accent)!important}
+
+.vc-tools{align-items:center}
+.vc-group{margin:14px 0 6px}
+.vc-qua .stats-group-title{color:var(--pn-accent)}
+.vc-row{--dot:var(--pn-primary);display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:start;padding:9px 10px;margin:0 0 7px;
+  border:1px solid var(--line);border-left:4px solid var(--dot);border-radius:8px;background:var(--paper)}
+.vc-qua .vc-row{background:color-mix(in srgb,var(--pn-accent) 6%,var(--paper))}
+.vc-row.done,.vc-row.huy{opacity:.6}
+.vc-row.huy .vc-main strong{text-decoration:line-through}
+.vc-date{display:grid;gap:1px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vc-date b{font-size:14px;color:var(--ink)}
+.vc-title{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:13.5px}
+.vc-chip{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--dot);color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
+.vc-kind{font-size:12px;font-weight:700;color:var(--dot)}
+.vc-sub{font-size:12.5px;color:var(--ink);margin-top:3px}
+.vc-src{font-size:11.5px;color:var(--muted);margin-top:3px}
+.vc-warn{font-size:12px;color:var(--pn-accent);font-weight:700;margin-top:3px}
+.vc-act{display:flex;gap:6px;align-items:center}
+.vc-act .tool-btn{min-height:30px;padding:4px 10px;font-size:12px}
+.vc-ok{font-size:12px;color:var(--pn-ok);font-weight:700;white-space:nowrap}
+.imp-dialog{width:min(860px,calc(100vw - 24px))}
+.imp-file{--dot:var(--pn-primary);border:1px solid var(--line);border-left:4px solid var(--dot);border-radius:8px;padding:10px 12px;margin:0 0 10px}
+.imp-file h4{margin:0 0 8px;font-size:13px;color:var(--dot);overflow-wrap:anywhere}
+.imp-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;margin-bottom:6px}
+.imp-table{width:100%;margin-top:6px;font-size:12.5px}
+.imp-table td{vertical-align:top;padding:5px 6px}
+.imp-table tr.st-giu{opacity:.55}
+.imp-table tr.st-doi td:nth-child(2),.imp-table tr.st-go td:nth-child(2){color:var(--pn-accent);font-weight:700}
+.imp-table tr.st-moi td:nth-child(2){color:var(--pn-ok);font-weight:700}
+@media (max-width:640px){
+  .vc-row{grid-template-columns:70px 1fr}
+  .vc-act{grid-column:1/-1;justify-content:flex-end}
+  .imp-meta{grid-template-columns:1fr 1fr}
+}

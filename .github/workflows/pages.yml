@@ -21,7 +21,7 @@ jobs:
       - name: Validate web entry point
         run: |
           test -s apps/web/index.html && test -s apps/web/app.js && test -s apps/web/styles.css && test -s apps/web/work.css
-          node --check apps/web/app.js && node --check apps/web/config.js && node --check apps/web/rmia.js && node --check apps/web/kekhai.js
+          node --check apps/web/app.js && node --check apps/web/config.js && node --check apps/web/rmia.js && node --check apps/web/kekhai.js && node --check apps/web/viec.js
           node -e "const d=JSON.parse(require('fs').readFileSync('apps/web/data/events.json','utf8'));if(!Array.isArray(d.events)||!Array.isArray(d.categories))process.exit(1)"
       - uses: actions/upload-pages-artifact@v3
         with:

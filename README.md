@@ -9,6 +9,7 @@ https://luuhuongnnpl-apag.github.io/Phuc-nguyen-work/
 - **Lịch tổng** hiển thị toàn bộ công việc; mỗi lịch con là bộ lọc theo phân loại, nên nhập một lần là tự có ở lịch con và thống kê.
 - **Thống kê:** theo tháng, quý, năm; số buổi/việc và số tiết theo từng hạng mục; xuất Excel (hai trang: Tổng hợp, Chi tiết).
 - **Kê khai** (`apps/web/kekhai.js`): mỗi lớp học phần, đợt coi thi, chấm thi, đề tài, bài báo… là một **đầu việc** (`pnw/meta/tasks/{id}`); buổi trên lịch gắn vào đầu việc qua ô “Thuộc đầu việc”. Phân hệ quy đổi theo QĐ 3613-QĐ/HVHC&QTC (giờ chuẩn, ĐVSP, giờ phục vụ cộng đồng), đối chiếu định mức năm học (01/8–31/7) có giảm trừ, tính KPI quý đúng công thức tệp Excel của Học viện, xuất Bảng kê khai công việc (PL 09), Mẫu 13 thống kê giờ giảng. Hồ sơ người kê khai lưu ở trường `profile` của `pnw/meta`.
+- **Việc** (`apps/web/viec.js`): việc Tổ bộ môn giao (ra đề, chấm thi, hỏi thi, coi thi, phúc khảo, NHCHT, đề cương). Nhập tệp Excel phân công của Tổ trưởng → chỉ lấy dòng có tên trong Hồ sơ kê khai → mỗi việc gắn nhãn nguồn (đợt, văn bản, phiên bản, ngày tệp). Việc có giờ thành buổi trên Lịch tổng; việc có hạn lên hàng hạn và thanh việc kéo dài; mọi việc là đầu việc ở Kê khai. Nhập lại bản điều chỉnh của cùng đợt chỉ báo phần thêm, đổi, gỡ (việc bị gỡ giữ lịch sử).
 - **Lịch R'Mia** là thời khóa biểu cố định của các con (`apps/web/rmia.js`), không tính vào thống kê.
 
 ## Quy tắc xếp ô và tính tiết
@@ -25,6 +26,7 @@ https://luuhuongnnpl-apag.github.io/Phuc-nguyen-work/
 
 ## Cấu trúc
 - `apps/web/index.html`, `app.js`, `styles.css`, `work.css` — giao diện, hiển thị, biên tập, thống kê.
+- `apps/web/viec.js` — phân hệ việc được giao: đọc tệp phân công, danh sách theo hạn, đối chiếu phiên bản.
 - `apps/web/kekhai.js` — phân hệ kê khai: danh mục quy đổi, định mức, KPI, xuất Excel.
 - `apps/web/config.js` — cấu hình Firebase web (công khai), UID admin, quy đổi tiết (không chứa mật khẩu).
 - `apps/web/data/events.json` — bản dữ liệu cũ (chuyển đổi/dự phòng).
