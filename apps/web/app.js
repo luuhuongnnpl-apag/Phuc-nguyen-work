@@ -215,6 +215,7 @@
         td.dataset.label = ["Sáng", "Chiều", "Khác"][c];
         items.forEach(function (ev) {
           var card = cardOf(ev, false, ev.mode === "deadline");
+          if (state.view === "overview") card.insertBefore(el("div", "dt-cat", catName(ev.category)), card.firstChild);
           if (c === 2 && ev.mode === "session") card.appendChild(el("div", "", SESSION_NAMES[ev.session] || ""));
           td.appendChild(card);
         });
@@ -231,10 +232,11 @@
 
   function renderWeek() {
     var overview = state.view === "overview";
-    $("#weekWrap").hidden = !overview;
-    $("#dayWrap").hidden = overview;
-    $("#weekLegend").textContent = overview ? LEGEND_WEEK : LEGEND_DAY;
-    if (!overview) { renderDayTable(); renderWeekList(); return; }
+    // 02/12/2026: Lịch tổng cũng dùng bảng theo ngày (Sáng | Chiều | Khác); bảng 7 cột cũ để ẩn
+    $("#weekWrap").hidden = true;
+    $("#dayWrap").hidden = false;
+    $("#weekLegend").textContent = LEGEND_DAY;
+    renderDayTable(); renderWeekList(); return;
     var from = state.weekFrom;
     renderHeads(from);
     var body = $("#weekBody");
