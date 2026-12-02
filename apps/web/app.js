@@ -997,7 +997,8 @@
   initStatsControls();
   token = null;
   updateEditorToggle();
-  var startView = location.hash.slice(1) || "overview";
+  // Mở PNW luôn vào LỊCH TỔNG (02/12/2026); các tab khác chọn trên thanh điều hướng
+  var startView = "overview";
   var started = false;
   loadPublic().catch(function () {
     toast("Chưa tải được dữ liệu lịch. Hãy tải lại trang.", "error");
