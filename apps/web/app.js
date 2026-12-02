@@ -193,7 +193,12 @@
   // Ngày không có việc được ẩn; khi bật BIÊN TẬP thì hiện đủ 7 ngày để thêm việc vào ô.
   var LEGEND_WEEK = "Ba hàng đầu: sáng (trước 12h00), chiều (12h00–18h00), tối (từ 18h00). Hàng cuối: việc chốt hạn trong ngày.";
   var LEGEND_DAY = "Chỉ hiện ngày có việc. Cột KHÁC: việc buổi tối (ghi giờ nếu có), việc chốt hạn và việc không ghi giờ cụ thể.";
-  function colOf(ev) { var r = rowsOf(ev)[0]; return r === 1 ? 0 : r === 2 ? 1 : 2; }
+  // Việc kéo dài nhiều buổi (cả ngày, 08h30–17h00…) hiện ở mọi cột nó đi qua
+  function colsOf(ev) {
+    var r = rowsOf(ev), out = [];
+    for (var k = r[0]; k <= r[1]; k++) { var c = k === 1 ? 0 : k === 2 ? 1 : 2; if (out.indexOf(c) < 0) out.push(c); }
+    return out;
+  }
   function renderDayTable() {
     var from = state.weekFrom, today = todayISO(), list = eventsOfView(state.view);
     var body = $("#dayBody"); body.innerHTML = "";
@@ -209,7 +214,7 @@
       th.appendChild(el("div", "ddate", fmt(day)));
       tr.appendChild(th);
       var cols = [[], [], []];
-      evs.forEach(function (e) { cols[colOf(e)].push(e); });
+      evs.forEach(function (e) { colsOf(e).forEach(function (c) { cols[c].push(e); }); });
       cols.forEach(function (items, c) {
         var td = el("td", items.length ? "filled" : "");
         td.dataset.label = ["Sáng", "Chiều", "Khác"][c];
