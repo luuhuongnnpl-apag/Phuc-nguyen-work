@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="./styles.css?v=20261103r">
-  <link rel="stylesheet" href="./work.css?v=20261127b">
+  <link rel="stylesheet" href="./work.css?v=20261202b">
 </head>
 <body>
   <div class="page">
@@ -48,7 +48,7 @@
             </div>
             <button type="button" class="tool-btn primary editor-only" id="addEvent">+ Thêm công việc</button>
           </div>
-          <div class="table-wrap">
+          <div class="table-wrap" id="weekWrap">
             <table class="week-table" aria-describedby="weekCaption">
               <caption id="weekCaption" class="sr-only">Lịch theo tuần; ba hàng đầu là các ô sáng, chiều, tối; hàng cuối dành cho mốc công việc theo ngày.</caption>
               <thead>
@@ -59,7 +59,13 @@
               <tbody id="weekBody"></tbody>
             </table>
           </div>
-          <p class="legend">Ba hàng đầu: sáng (trước 12h00), chiều (12h00–18h00), tối (từ 18h00). Hàng cuối: việc chốt hạn trong ngày.</p>
+          <div class="table-wrap" id="dayWrap" hidden>
+            <table class="day-table">
+              <thead><tr><th class="dt-day">THỨ, NGÀY</th><th>SÁNG<small>trước 12h00</small></th><th>CHIỀU<small>12h00 – 18h00</small></th><th>KHÁC<small>buổi tối, chốt hạn, việc không ghi giờ</small></th></tr></thead>
+              <tbody id="dayBody"></tbody>
+            </table>
+          </div>
+          <p class="legend" id="weekLegend">Ba hàng đầu: sáng (trước 12h00), chiều (12h00–18h00), tối (từ 18h00). Hàng cuối: việc chốt hạn trong ngày.</p>
           <ul class="week-list" id="weekList" aria-label="Các tuần có lịch"></ul>
         </div>
 
@@ -189,6 +195,6 @@
   <script src="./config.js?v=20261109a"></script>
   <script src="./rmia.js?v=20261102g"></script>
   <script src="./kekhai.js?v=20261127b"></script>
-  <script src="./app.js?v=20261202a"></script>
+  <script src="./app.js?v=20261202b"></script>
 </body>
 </html>

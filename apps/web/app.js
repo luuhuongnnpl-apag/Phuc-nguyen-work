@@ -189,8 +189,52 @@
     return { cells: cells, spans: spans };
   }
 
+  // Tab con (02/12/2026): mỗi hàng một ngày, cột Sáng | Chiều | Khác (tối, chốt hạn, không ghi giờ).
+  // Ngày không có việc được ẩn; khi bật BIÊN TẬP thì hiện đủ 7 ngày để thêm việc vào ô.
+  var LEGEND_WEEK = "Ba hàng đầu: sáng (trước 12h00), chiều (12h00–18h00), tối (từ 18h00). Hàng cuối: việc chốt hạn trong ngày.";
+  var LEGEND_DAY = "Chỉ hiện ngày có việc. Cột KHÁC: việc buổi tối (ghi giờ nếu có), việc chốt hạn và việc không ghi giờ cụ thể.";
+  function colOf(ev) { var r = rowsOf(ev)[0]; return r === 1 ? 0 : r === 2 ? 1 : 2; }
+  function renderDayTable() {
+    var from = state.weekFrom, today = todayISO(), list = eventsOfView(state.view);
+    var body = $("#dayBody"); body.innerHTML = "";
+    var shown = 0;
+    for (var i = 0; i < 7; i++) {
+      var day = addDays(from, i);
+      var evs = sortEvents(list.filter(function (e) { return e.date === day; }));
+      if (!evs.length && !token) continue;
+      shown++;
+      var tr = el("tr", (day === today ? "today-row" : "") + (day < today ? " past-row" : ""));
+      var th = el("th", "dt-day"); th.scope = "row";
+      th.appendChild(el("div", "dname", DAY_NAMES[i]));
+      th.appendChild(el("div", "ddate", fmt(day)));
+      tr.appendChild(th);
+      var cols = [[], [], []];
+      evs.forEach(function (e) { cols[colOf(e)].push(e); });
+      cols.forEach(function (items, c) {
+        var td = el("td", items.length ? "filled" : "");
+        td.dataset.label = ["Sáng", "Chiều", "Khác"][c];
+        items.forEach(function (ev) {
+          var card = cardOf(ev, false, ev.mode === "deadline");
+          if (c === 2 && ev.mode === "session") card.appendChild(el("div", "", SESSION_NAMES[ev.session] || ""));
+          td.appendChild(card);
+        });
+        if (token) td.appendChild(addSlotButton(day, c === 2 ? 4 : c + 1));
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    }
+    if (!shown) {
+      var n = el("tr", "notice"), td = el("td", "", "Tuần này chưa có việc.");
+      td.colSpan = 4; n.appendChild(td); body.appendChild(n);
+    }
+  }
+
   function renderWeek() {
     var overview = state.view === "overview";
+    $("#weekWrap").hidden = !overview;
+    $("#dayWrap").hidden = overview;
+    $("#weekLegend").textContent = overview ? LEGEND_WEEK : LEGEND_DAY;
+    if (!overview) { renderDayTable(); renderWeekList(); return; }
     var from = state.weekFrom;
     renderHeads(from);
     var body = $("#weekBody");
