@@ -24,5 +24,5 @@ jobs:
           node --check apps/web/config.js
           node --check apps/web/rmia.js
           node --check apps/web/history-nav.js
-          node --check apps/web/kekhai.js
+          node --check apps/web/kekhai.js && node --check apps/web/viec.js
           node -e "const d=JSON.parse(require('fs').readFileSync('apps/web/data/events.json','utf8'));const ids=new Set();for(const e of d.events){if(!e.id||!e.title||!/^\d{4}-\d{2}-\d{2}$/.test(e.date))throw new Error('Mục lỗi: '+JSON.stringify(e));if(ids.has(e.id))throw new Error('Trùng id: '+e.id);ids.add(e.id)}console.log(d.events.length+' mục hợp lệ')"

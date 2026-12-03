@@ -9,6 +9,7 @@ https://luuhuongnnpl-apag.github.io/Phuc-nguyen-work/
 - **Lịch tổng** hiển thị toàn bộ công việc; mỗi lịch con là bộ lọc theo phân loại, nên nhập một lần là tự có ở lịch con và thống kê.
 - **Thống kê:** theo tháng, quý, năm; số buổi/việc và số tiết theo từng hạng mục; xuất Excel (hai trang: Tổng hợp, Chi tiết).
 - **Kê khai** (`apps/web/kekhai.js`): mỗi lớp học phần, đợt coi thi, chấm thi, đề tài, bài báo… là một **đầu việc** (`pnw/meta/tasks/{id}`); buổi trên lịch gắn vào đầu việc qua ô “Thuộc đầu việc”. Phân hệ quy đổi theo QĐ 3613-QĐ/HVHC&QTC (giờ chuẩn, ĐVSP, giờ phục vụ cộng đồng), đối chiếu định mức năm học (01/8–31/7) có giảm trừ, tính KPI quý đúng công thức tệp Excel của Học viện, xuất Bảng kê khai công việc (PL 09), Mẫu 13 thống kê giờ giảng. Hồ sơ người kê khai lưu ở trường `profile` của `pnw/meta`.
+- **Việc** (`apps/web/viec.js`): tự đồng bộ việc thi của mình từ webapp Phân công thi (PN-degital/phan-cong-thi/data.json + đánh dấu `pct_note`, đã tính người coi thay) khi quản trị mở trang hoặc bấm "Đồng bộ ngay". Coi thi, hỏi thi vấn đáp thành buổi trên Lịch tổng; hạn ra đề, chấm thi ở cột KHÁC; mọi việc là đầu việc ở Kê khai. Việc bị gỡ giữ lịch sử ("đã thay thế"). Không lấy hạn nhập điểm.
 - **Lịch R'Mia** là thời khóa biểu cố định của các con (`apps/web/rmia.js`), không tính vào thống kê.
 
 ## Quy tắc xếp ô và tính tiết
