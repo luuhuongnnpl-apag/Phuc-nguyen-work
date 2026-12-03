@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="./styles.css?v=20261103r">
-  <link rel="stylesheet" href="./work.css?v=20261202c">
+  <link rel="stylesheet" href="./work.css?v=20261203a">
 </head>
 <body>
   <div class="page">
@@ -101,6 +101,10 @@
           <div id="statsDetail"></div>
         </div>
 
+        <div id="viecPanel" class="panel" hidden>
+          <div id="viecBody"></div>
+        </div>
+
         <div id="kkPanel" class="panel" hidden>
           <div class="class-switch" id="kkTabs" role="tablist" aria-label="Phân hệ kê khai"></div>
           <div id="kkBody"></div>
@@ -186,6 +190,41 @@
     </form>
   </dialog>
 
+  <!-- Việc (viec.js): thêm việc khác; sửa ghi chú, ngày xong của việc đồng bộ từ Phân công thi -->
+  <dialog class="pn-dialog" id="viecDialog" aria-labelledby="viecDialogTitle">
+    <form id="viecForm" method="dialog" novalidate>
+      <h3 id="viecDialogTitle">THÊM VIỆC KHÁC</h3>
+      <p class="legend" id="viecSyncNote" hidden>Việc này đồng bộ từ Phân công thi: ngày, người, học phần sửa trên Phân công thi (bản phân công mới). Ở đây chỉ ghi chú và ngày hoàn thành.</p>
+      <div class="field-row">
+        <label class="field"><span class="lbl">Loại việc</span><select name="viec">
+            <option value="rade">Ra đề</option><option value="cham">Chấm thi</option><option value="phuckhao">Chấm phúc khảo</option>
+            <option value="nhcht">Biên soạn NHCHT</option><option value="decuong">Đề cương chi tiết</option><option value="khac">Việc khác</option>
+          </select></label>
+        <label class="field"><span class="lbl">Hình thức thi <span class="opt">(nếu có)</span></span><input type="text" name="hinhThuc" autocomplete="off"></label>
+      </div>
+      <div class="field-row">
+        <label class="field"><span class="lbl">Học phần</span><input type="text" name="hp" autocomplete="off"></label>
+        <label class="field"><span class="lbl">Lớp</span><input type="text" name="lop" autocomplete="off"></label>
+      </div>
+      <label class="field"><span class="lbl">Tên việc <span class="opt">(để trống: tự ghép loại việc + học phần)</span></span><input type="text" name="ten" autocomplete="off"></label>
+      <div class="field-row">
+        <label class="field"><span class="lbl">Từ ngày <span class="opt">(việc kéo dài)</span></span><input type="date" name="tu"></label>
+        <label class="field"><span class="lbl">Hạn</span><input type="date" name="han"></label>
+      </div>
+      <label class="field"><span class="lbl">Cùng làm</span><input type="text" name="cung" autocomplete="off"></label>
+      <label class="field"><span class="lbl">Nguồn giao việc</span><input type="text" name="vb" autocomplete="off" placeholder="Văn bản, người giao, kênh nhận"></label>
+      <label class="field"><span class="lbl">Ghi chú</span><textarea name="ghiChu" rows="2"></textarea></label>
+      <label class="field field-short"><span class="lbl">Đã hoàn thành ngày</span><input type="date" name="ngayHT"></label>
+      <p class="form-error" id="viecError" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="tool-btn danger" id="deleteViec" hidden>Xóa</button>
+        <span class="spacer"></span>
+        <button type="button" class="tool-btn" data-close>Hủy</button>
+        <button type="submit" class="tool-btn primary">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -195,6 +234,7 @@
   <script src="./config.js?v=20261109a"></script>
   <script src="./rmia.js?v=20261102g"></script>
   <script src="./kekhai.js?v=20261127b"></script>
-  <script src="./app.js?v=20261202d"></script>
+  <script src="./viec.js?v=20261203a"></script>
+  <script src="./app.js?v=20261203a"></script>
 </body>
 </html>

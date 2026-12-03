@@ -76,7 +76,7 @@
   }
 
   function timeText(ev) {
-    if (ev.mode === "deadline") return "Hạn trong ngày";
+    if (ev.mode === "deadline") return ev._start ? "Ngày bắt đầu" : "Hạn trong ngày";
     if (ev.mode === "allday") return "Cả ngày";
     if (ev.mode === "session") return "";
     return hText(ev.start) + (ev.end ? " – " + hText(ev.end) : "");
@@ -127,7 +127,7 @@
 
   /* ---------- Điều hướng phân hệ ---------- */
   function views() {
-    var v = [{ id: "overview", tab: "LỊCH TỔNG" }];
+    var v = [{ id: "overview", tab: "LỊCH TỔNG" }, { id: "viec", tab: "VIỆC" }];
     categories().forEach(function (c) { v.push({ id: c.id, tab: c.tab || c.name.toUpperCase() }); });
     v.push({ id: "rmia", tab: "LỊCH R'MIA" });
     v.push({ id: "stats", tab: "THỐNG KÊ" });
@@ -201,6 +201,8 @@
   }
   function renderDayTable() {
     var from = state.weekFrom, today = todayISO(), list = eventsOfView(state.view);
+    // Hạn ra đề, chấm thi… từ tab VIỆC (đồng bộ Phân công thi): vào cột KHÁC
+    if (window.PNW_VIEC && (state.view === "overview" || state.view === "grading")) list = list.concat(window.PNW_VIEC.weekItems(from));
     var body = $("#dayBody"); body.innerHTML = "";
     var shown = 0;
     for (var i = 0; i < 7; i++) {
@@ -298,6 +300,15 @@
     }
     var color = catColor(ev.category);
     if (color) { card.classList.add("cat-colored"); card.style.setProperty("--cat", color); }
+    if (ev._task) {
+      card.classList.add("viec-card");
+      if (ev._done) card.classList.add("viec-done");
+      if (token && window.PNW_VIEC) {
+        card.classList.add("editable"); card.tabIndex = 0; card.setAttribute("role", "button");
+        card.addEventListener("click", function () { window.PNW_VIEC.openTask(ev._task); });
+      }
+      return card;
+    }
     if (token) {
       card.classList.add("editable");
       card.tabIndex = 0;
@@ -588,7 +599,8 @@
   function render() {
     renderNav();
     var v = state.view;
-    $("#weekPanel").hidden = v === "rmia" || v === "stats" || v === "kekhai";
+    $("#weekPanel").hidden = v === "rmia" || v === "stats" || v === "kekhai" || v === "viec";
+    $("#viecPanel").hidden = v !== "viec";
     $("#ttPanel").hidden = v !== "rmia";
     $("#statsPanel").hidden = v !== "stats";
     $("#kkPanel").hidden = v !== "kekhai";
@@ -597,6 +609,7 @@
     if (v === "rmia") { renderTimetable(); return; }
     if (v === "stats") { renderStats(); return; }
     if (v === "kekhai") { if (window.PNW_KK) window.PNW_KK.render(); return; }
+    if (v === "viec") { if (window.PNW_VIEC) window.PNW_VIEC.render(); return; }
     if (!state.weekFrom) state.weekFrom = mondayOf(todayISO());
     $("#weekCaption").textContent = viewTitle(v) + " — tuần " + fmt(state.weekFrom) + " đến " + fmt(addDays(state.weekFrom, 6));
     renderWeek();
@@ -1070,6 +1083,7 @@
         if (d) store = d;
         if (started) render();
         if (moved) toast("Đã chuyển toàn bộ lịch cũ sang kho dữ liệu mới.", "ok");
+        if (window.PNW_VIEC) window.PNW_VIEC.maybeSync();
       });
     }).catch(function (x) { toast(fbError(x, "Không đọc được dữ liệu"), "error"); });
   });
